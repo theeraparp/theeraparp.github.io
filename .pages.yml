@@ -1,0 +1,84 @@
+media:
+  input: uploads
+  output: /uploads
+content:
+  - name: blog
+    label: Blog
+    type: file
+    path: content/blog.json
+    format: json
+    fields:
+      - name: posts
+        label: Published posts
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.title}'
+        fields:
+          - {name: title, label: Title, type: string, required: true}
+          - name: slug
+            label: Link name
+            type: string
+            required: true
+            description: Use a unique name like my-first-post. Lowercase letters, numbers and hyphens only.
+            pattern: {regex: '^[a-z0-9]+(-[a-z0-9]+)*$', message: Use lowercase words separated by hyphens.}
+          - {name: date, label: Date, type: date, options: {format: yyyy-MM-dd}}
+          - {name: coverPath, label: Cover, type: image}
+          - {name: summary, label: Short introduction, type: text}
+          - {name: body, label: Article, type: rich-text, required: true}
+  - name: projects
+    label: Projects
+    type: file
+    path: content/projects.json
+    format: json
+    fields:
+      - name: projects
+        label: Published work
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.title}'
+        fields:
+          - {name: title, label: Project name, type: string, required: true}
+          - name: slug
+            label: Link name
+            description: Keep existing names to preserve custom layouts and links. For new projects use a unique name like weekend-widget.
+            type: string
+            required: true
+            pattern: {regex: '^[a-z0-9]+(-[a-z0-9]+)*$', message: Use lowercase words separated by hyphens.}
+          - {name: organization, label: Company or Personal, type: string, required: true}
+          - name: category
+            label: Browse work filter
+            type: select
+            required: true
+            options:
+              values: [Product, Systems, Personal]
+          - {name: summary, label: Preview text, type: text, required: true}
+          - {name: coverPath, label: Cover, type: image}
+          - {name: headline, label: Case study heading, type: string}
+          - {name: subtitle, label: Case study subtitle, type: string}
+          - name: body
+            label: Case study
+            type: text
+            description: 'Markdown. Keep markers such as [[media-1]] on their own lines to preserve custom galleries and tables.'
+            required: true
+  - name: profile
+    label: About and contact
+    type: file
+    path: content/profile.json
+    format: json
+    fields:
+      - {name: displayName, label: Display name, type: string, required: true}
+      - {name: role, label: Role, type: string, required: true}
+      - {name: introduction, label: Introduction, type: rich-text, required: true}
+      - {name: outsideWork, label: Outside work, type: text, required: true}
+      - {name: email, label: Public email, type: string, required: true}
+      - {name: phone, label: Public phone number, type: string, required: true}
+      - {name: birthDate, label: Date of birth, type: string, required: true}
+      - {name: education, label: Education, type: text, required: true}
+      - {name: experience, label: Experience, type: text, required: true}
+      - {name: hobbies, label: Hobbies, type: text, required: true}
+      - {name: linkedIn, label: LinkedIn URL, type: string, required: true}
+      - {name: github, label: GitHub URL, type: string, required: true}
